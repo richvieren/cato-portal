@@ -1,10 +1,10 @@
 {
-  "built": "2026-11-02T12:27:45.115Z",
+  "built": "2026-11-02T21:10:25.417Z",
   "pages": [
     {
       "slug": "direction",
       "angle": "direction",
-      "format": "direction",
+      "format": "listicle",
       "price_display": "hero",
       "tracking_slug": "cp-direction-lst-hero",
       "reasons": 5,
