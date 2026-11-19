@@ -219,10 +219,22 @@ async function loadProfile(session) {
     }
   }
 
-  // The fallback ordering stays behind hasSubmitted. Without an explicit
-  // product to honour, guessing at one for a returning client is worse than
-  // leaving them on the dashboard.
-  if (!hasSubmitted) {
+  // The fallback ordering used to sit behind `if (!hasSubmitted)`. That guard
+  // was written to stop the portal guessing a product for a returning client,
+  // but it is not a guess: every test below is per-product and fires only when
+  // that product has a live grant whose own intake is missing. The client paid
+  // for it and has not filled it in. Nothing is being inferred.
+  //
+  // The guard is what strands combo buyers. Yhonny Atella Rivero bought two
+  // readings on 2026-11-18, filled one form, and `submitted_at` went non-null.
+  // From then on this block never ran again, so the portal dropped him on the
+  // dashboard and his blueprint never started. He believed he was done. Six
+  // other clients sat in the same state, the oldest for 79 days, and no alarm
+  // can see them: stranded_check.py only watches readings that have an intake
+  // stamp. Removing the guard sends a client straight to the next reading they
+  // have paid for and not yet filled in, which is where they were going anyway.
+  // 2026-11-19.
+  {
     var bpState = blueprintState(blueprintGrant, profile);
     if (bpState === 'intake') { window.location.href = 'blueprint.html'; return; }
 
