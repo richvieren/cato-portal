@@ -183,6 +183,13 @@ async function loadProfile(session) {
   var INTAKE_PAGE = {
     blueprint: 'blueprint.html',
     transit_reading: 'transit-reading.html',
+    // The later quarters of the transits year. Same page: it works out which
+    // quarter is active from her newest grant row. Without these keys the
+    // magic link in her quarter form email (?product=transit_q2) matched
+    // nothing here and dropped her on the dashboard instead of the form.
+    transit_q2: 'transit-reading.html',
+    transit_q3: 'transit-reading.html',
+    transit_q4: 'transit-reading.html',
     astrocartography: 'astrocartography.html',
     // cosmic_profile has no reading form; its intake is the birth-data form.
     cosmic_profile: 'profile-intake.html',
@@ -191,6 +198,11 @@ async function loadProfile(session) {
   var GRANT_FOR = {
     blueprint: blueprintGrant,
     transit_reading: transitGrant,
+    // getTransitGrant() already returns the ACTIVE quarter, so all four names
+    // resolve to the same row: the one she is being asked about.
+    transit_q2: transitGrant,
+    transit_q3: transitGrant,
+    transit_q4: transitGrant,
     astrocartography: astroGrant,
     numerology: numerologyGrant,
   };
