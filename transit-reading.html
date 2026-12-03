@@ -151,11 +151,6 @@
   </div>
 
   <script>
-    // Which quarter this page is working on. Set by init() from her newest
-    // grant row, and sent back with the form so the server writes that quarter
-    // and not quarter 1.
-    var _activeTransitProduct = 'transit_reading';
-
     async function init() {
       const session = await getSession();
       if (!session) {
@@ -172,7 +167,6 @@
         window.location.href = 'index.html';
         return;
       }
-      if (grant.product) _activeTransitProduct = grant.product;
 
       // If available_at is null, transit intake hasn't been submitted yet
       // Show the form, pre-fill birth data if they have a profile from blueprint
@@ -220,7 +214,7 @@
     }
 
     async function loadDownloadButton(email) {
-      const res = await fetch('https://api.catovermeulen.com/v2/api/download/' + _activeTransitProduct, {
+      const res = await fetch('https://api.catovermeulen.com/v2/api/download/transit_reading', {
         headers: { 'Authorization': 'Bearer ' + localStorage.getItem('cato_token') }
       });
       const data = res.ok ? await res.json() : null;
@@ -318,8 +312,6 @@
       var session = await getSession();
       var data = _pendingIntakeData;
       data.email = session.user.email;
-
-      data.product = _activeTransitProduct;
 
       var result = await submitTransitIntake(session.user.id, data);
 

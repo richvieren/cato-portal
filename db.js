@@ -71,38 +71,11 @@ async function getBlueprintGrant() {
   return data;
 }
 
-// The transits product is twelve months delivered as four quarterly readings,
-// each with its own grant row and its own intake form. quarter_opener.py on the
-// server writes the next row only when that quarter comes due, so the NEWEST
-// row is always the one she is being asked about.
-const TRANSIT_QUARTERS = ['transit_reading', 'transit_q2', 'transit_q3', 'transit_q4'];
-
-/**
- * Her ACTIVE transits quarter, or null when she has bought no transits.
- *
- * Every caller of this used to get transit_reading and nothing else, which was
- * right while a purchase was one reading. It is not any more: a client in month
- * seven would have been shown quarter 1, finished and downloaded, while the
- * quarter 3 form she was emailed about sat invisible.
- *
- * The row is returned unchanged, so transitState(), the dashboard tile and the
- * sell-a-transits-reading check all keep working on it as they are. `product`
- * on the row names the quarter, and `_quarter` is its number for copy.
- */
 async function getTransitGrant() {
-  const res = await fetch(`${API_BASE}/v2/api/grants`, { headers: _authHeaders() });
+  const res = await fetch(`${API_BASE}/v2/api/grants/transit_reading`, { headers: _authHeaders() });
   if (!res.ok) return null;
   const { data } = await res.json();
-  var mine = (data || []).filter(function (g) {
-    return TRANSIT_QUARTERS.indexOf(g.product) !== -1;
-  });
-  if (!mine.length) return null;
-  mine.sort(function (a, b) {
-    return TRANSIT_QUARTERS.indexOf(a.product) - TRANSIT_QUARTERS.indexOf(b.product);
-  });
-  var active = mine[mine.length - 1];
-  active._quarter = TRANSIT_QUARTERS.indexOf(active.product) + 1;
-  return active;
+  return data;
 }
 
 async function getNumerologyGrant() {
